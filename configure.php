@@ -310,10 +310,10 @@ class Metadata
             ],
             'vendor_namespace' => [
                 'label' => 'Vendor namespace',
-                'hint' => 'Used as the top-level PHP namespace, for example VendorName\\PackageName.',
+                'hint' => 'Used as the top-level PHP namespace, for example VendorName\\\\PackageName.',
                 'default' => fn () => $this->input->getOption('vendor-namespace') ?? $this->studly($this->slug($this->packageNameHuman())),
                 'validate' => function ($value) {
-                    if (preg_match('/^[A-Z_a-z][A-Z_a-z0-9]*$/', $value) !== 1) {
+                    if (preg_match('/^[A-Za-z_][A-Za-z0-9_]*(?:\\\\\\\\[A-Za-z_][A-Za-z0-9_]*)*$/', $value) !== 1) {
                         return 'Vendor namespace must be a valid PHP namespace.';
                     }
 
